@@ -313,9 +313,9 @@ footer p{color:var(--tenue);font-size:14px;letter-spacing:3px;text-transform:upp
     </div>
 
     <div class="sec" id="eclipse-calendario">
-      <div class="sec-titulo"><h3 class="it">Calendario</h3><p>Complejo Deportivo del MEF, Albrook · 7:00, 8:20 y 9:40 pm · visitante a la izquierda</p><div class="raya"></div></div>
+      <div class="sec-titulo"><h3 class="it">Calendario</h3><p>Complejo Deportivo del MEF, Albrook · 7:00, 8:20 y 9:45 pm · visitante a la izquierda</p><div class="raya"></div></div>
       <div class="noches" id="ecl-noches"></div>
-      <p class="aviso">Las siguientes jornadas se publican aquí a medida que se programan.</p>
+      <div class="noches" id="ecl-post" style="margin-top:22px"></div>
     </div>
 
     <div class="sec" id="eclipse-posiciones">
@@ -328,7 +328,7 @@ footer p{color:var(--tenue);font-size:14px;letter-spacing:3px;text-transform:upp
       <div class="sec-titulo"><h3 class="it">Así se juega</h3><p>Fase regular dentro de cada grupo, interliga y playoff</p><div class="raya"></div></div>
       <div class="formato">
         <div class="tarjeta"><div class="big">14</div><h4>Equipos</h4><p>Dos grupos de siete: el Grupo A juega los lunes y el Grupo B los martes.</p></div>
-        <div class="tarjeta"><div class="big">3</div><h4>Juegos por noche</h4><p>A las 7:00, 8:20 y 9:40 pm. En cada noche de fase regular descansa un equipo del grupo.</p></div>
+        <div class="tarjeta"><div class="big">3</div><h4>Juegos por noche</h4><p>A las 7:00, 8:20 y 9:45 pm. En cada noche de fase regular descansa un equipo del grupo.</p></div>
         <div class="tarjeta"><div class="big">1</div><h4>Solo campeón</h4><p>Después de la fase regular vienen la interliga y el playoff, hasta la gran final.</p></div>
       </div>
     </div>
@@ -466,11 +466,23 @@ TSU.F.forEach((F,i)=>{const [y,m,d]=F.f.split("-").map(Number);const b=document.
 const EQ={"The Deejays":{img:"deejays"},"Gran Combo":{img:"grancombo",largo:"El Gran Combo"},"Vikingos":{img:"vikingos"},"Panamá Check":{img:"panamacheck"},"Muebles PTY":{img:"muebles"},"Broncos":{sigla:"BRO"},"Hammers":{sigla:"HAM"},
   "Titanes":{img:"titanes"},"Pinoleros":{img:"pinoleros",largo:"Pinoleros 505"},"Los Goofis":{img:"goofys"},"La Unidad":{img:"launidad"},"Pacific Sharks":{img:"tiburones"},"Padres":{sigla:"PAD"},"Bambino":{sigla:"BAM"}};
 const GRUPOS={A:["The Deejays","Gran Combo","Vikingos","Panamá Check","Muebles PTY","Broncos","Hammers"],B:["Titanes","Pinoleros","Los Goofis","La Unidad","Pacific Sharks","Padres","Bambino"]};
-const HORAS=["7:00 pm","8:20 pm","9:40 pm"];
+const HORAS=["7:00 pm","8:20 pm","9:45 pm"];
 /* jornadas: g = grupo, p = [visitante, home club], d = descansa */
 const NOCHES=[
  {f:"Martes 1 dic",g:"B",n:1,p:[["Titanes","Los Goofis"],["Pacific Sharks","Padres"],["Bambino","Pinoleros"]],d:"La Unidad"},
- {f:"Lunes 7 dic",g:"A",n:1,h:["7:00 pm","8:20 pm","9:45 pm"],p:[["Panamá Check","The Deejays"],["Gran Combo","Broncos"],["Hammers","Muebles PTY"]],d:"Vikingos"}
+ {f:"Lunes 7 dic",g:"A",n:1,p:[["Panamá Check","The Deejays"],["Gran Combo","Broncos"],["Hammers","Muebles PTY"]],d:"Vikingos"},
+ {f:"Miércoles 9 dic",g:"B",n:2,p:[["Bambino","La Unidad"],["Pinoleros","Pacific Sharks"],["Los Goofis","Padres"]],d:"Titanes"},
+ {f:"Lunes 14 dic",g:"A",n:2,p:[["Broncos","Panamá Check"],["Muebles PTY","Vikingos"],["The Deejays","Hammers"]],d:"Gran Combo"},
+ {f:"Martes 15 dic",g:"B",n:3,p:[["Padres","Titanes"],["La Unidad","Pinoleros"],["Bambino","Pacific Sharks"]],d:"Los Goofis"},
+ {f:"Lunes 21 dic",g:"A",n:3,p:[["Panamá Check","Muebles PTY"],["Vikingos","The Deejays"],["Hammers","Gran Combo"]],d:"Broncos"},
+ {f:"Martes 22 dic",g:"B",n:4,p:[["La Unidad","Pacific Sharks"],["Los Goofis","Bambino"],["Pinoleros","Titanes"]],d:"Padres"},
+ {f:"Lunes 28 dic",g:"A",n:4,p:[["Vikingos","Panamá Check"],["Muebles PTY","Gran Combo"],["The Deejays","Broncos"]],d:"Hammers"},
+ {f:"Martes 29 dic",g:"B",n:5,p:[["Pacific Sharks","Los Goofis"],["Pinoleros","Padres"],["Titanes","La Unidad"]],d:"Bambino"},
+ {f:"Lunes 4 ene",g:"A",n:5,p:[["Muebles PTY","The Deejays"],["Broncos","Hammers"],["Gran Combo","Vikingos"]],d:"Panamá Check"},
+ {f:"Martes 5 ene",g:"B",n:6,p:[["Padres","Bambino"],["La Unidad","Los Goofis"],["Pacific Sharks","Titanes"]],d:"Pinoleros"},
+ {f:"Lunes 11 ene",g:"A",n:6,p:[["Panamá Check","Hammers"],["The Deejays","Gran Combo"],["Vikingos","Broncos"]],d:"Muebles PTY"},
+ {f:"Martes 12 ene",g:"B",n:7,p:[["Los Goofis","Pinoleros"],["Titanes","Bambino"],["Padres","La Unidad"]],d:"Pacific Sharks"},
+ {f:"Lunes 18 ene",g:"A",n:7,p:[["Gran Combo","Panamá Check"],["Hammers","Vikingos"],["Broncos","Muebles PTY"]],d:"The Deejays"}
 ];
 /* resultados: "visitante|local":[carreras visitante, carreras local] */
 const ECL_RES={"Titanes|Los Goofis":[5,14],"Pacific Sharks|Padres":[23,18],"Bambino|Pinoleros":[11,1]};
@@ -479,6 +491,18 @@ $("#ecl-grupos").innerHTML=["A","B"].map(g=>`<div class="grupo ${g.toLowerCase()
   ${GRUPOS[g].map((n,i)=>{const e=EQ[n];return `<div class="equipo"><div class="num">${i+1}</div><div class="escudo${e.img?"":" sin"}">${e.img?`<img src="img/${e.img}.jpg" alt="Logo de ${esc(e.largo||n)}" loading="lazy">`:e.sigla}</div><div class="nombre it">${esc(e.largo||n)}</div></div>`}).join("")}</div>`).join("");
 function juego(p,h){const r=ECL_RES[p[0]+"|"+p[1]];return `<div class="juego"><span class="hora">${r?"Final":h}</span><div class="cruce"><div class="eq">${escudo(p[0])}<span>${esc(p[0])}</span></div><div class="vs">${r?r[0]+" – "+r[1]:"VS"}</div><div class="eq"><span>${esc(p[1])}</span>${escudo(p[1])}</div></div></div>`}
 $("#ecl-noches").innerHTML=NOCHES.map(N=>`<div class="noche ${N.g.toLowerCase()}"><header>${N.f}<small>JORNADA ${N.n} · GRUPO ${N.g}</small></header>${N.p.map((p,k)=>juego(p,(N.h||HORAS)[k])).join("")}<div class="descansan"><b>Descansa</b>${esc(N.d)}</div></div>`).join("");
+/* interliga y eliminatorias */
+const POST=[
+ {f:"Lunes 25 ene",t:"Interliga",j:[["7:00 pm","Interliga 1 (Panamá Check)"],["8:20 pm","Interliga 2"],["9:45 pm","Interliga 3"]]},
+ {f:"Martes 26 ene",t:"Interliga",j:[["7:00 pm","Interliga 4"],["8:20 pm","Interliga 5"],["9:45 pm","Interliga 6"]]},
+ {f:"Jueves 28 ene",t:"Interliga",j:[["Por confirmar","Interliga 7"]]},
+ {f:"Lunes 1 feb",t:"Cuartos de final · Grupo A",j:[["7:00 pm","2.º vs 7.º"],["8:20 pm","3.º vs 6.º"],["9:45 pm","4.º vs 5.º"]]},
+ {f:"Martes 2 feb",t:"Cuartos de final · Grupo B",j:[["7:00 pm","2.º vs 7.º"],["8:20 pm","3.º vs 6.º"],["9:45 pm","4.º vs 5.º"]]},
+ {f:"Lunes 15 feb",t:"Semifinales · Grupo A",j:[["7:00 pm","Semifinal 1"],["8:20 pm","Semifinal 2"]]},
+ {f:"Martes 16 feb",t:"Semifinales · Grupo B",j:[["7:00 pm","Semifinal 1"],["8:20 pm","Semifinal 2"]]},
+ {f:"Lunes 22 feb",t:"Finales",j:[["7:00 pm","Final del Grupo A"],["8:20 pm","Final del Grupo B"],["9:45 pm","Gran final"]]}
+];
+$("#ecl-post").innerHTML=POST.map(N=>`<div class="noche t"><header>${N.f}<small>${esc(N.t.toUpperCase())}</small></header>${N.j.map(([h,x])=>`<div class="juego"><span class="hora">${esc(h)}</span><div class="cruce"><div class="eq"><span>${esc(x)}</span></div></div></div>`).join("")}</div>`).join("");
 /* posiciones (se editan aquí después de cada jornada: g, p, ca, cp) */
 const ECL_TABLA={"Bambino":{g:1,p:0,ca:11,cp:1},"Los Goofis":{g:1,p:0,ca:14,cp:5},"Pacific Sharks":{g:1,p:0,ca:23,cp:18},"Padres":{g:0,p:1,ca:18,cp:23},"Titanes":{g:0,p:1,ca:5,cp:14},"Pinoleros":{g:0,p:1,ca:1,cp:11}};
 /* orden de la tabla tal como sale en GameChanger */

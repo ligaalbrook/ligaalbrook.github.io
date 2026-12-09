@@ -270,6 +270,10 @@ footer p{color:var(--tenue);font-size:14px;letter-spacing:3px;text-transform:upp
         <div class="ver">Ver grupos y calendario ›</div>
       </a>
     </div>
+    <div class="instalar" id="instalar">
+<p>Ponla en tu pantalla de inicio<small id="instalar-txt">Abre directo en el calendario y las posiciones, sin buscar el enlace.</small></p>
+<button id="btn-instalar" type="button">Instalar</button>
+</div>
   </div>
 </header>
 
@@ -311,7 +315,7 @@ footer p{color:var(--tenue);font-size:14px;letter-spacing:3px;text-transform:upp
     <div class="lema it"><span class="n">14</span> equipos · <span class="n">2</span> grupos de 7<span class="c">1 solo campeón 👑</span></div>
     <div class="capsulas">
       <div class="capsula b"><div class="d it">Martes</div><div class="f it">1</div><div class="m">de diciembre · arrancó el Grupo B</div></div>
-      <div class="capsula a"><div class="d it">Lunes</div><div class="f it">7</div><div class="m">de diciembre · arranca el Grupo A</div></div>
+      <div class="capsula a"><div class="d it">Lunes</div><div class="f it">7</div><div class="m">de diciembre · arrancó el Grupo A</div></div>
     </div>
     <div class="cuenta" id="cuenta" aria-live="polite"></div>
     <div class="cuenta-nota" id="cuenta-nota">para el arranque del Grupo A · lunes 7 de diciembre, 7:00 pm</div>
@@ -328,7 +332,7 @@ footer p{color:var(--tenue);font-size:14px;letter-spacing:3px;text-transform:upp
     </div>
 
     <div class="sec" id="eclipse-posiciones">
-      <div class="sec-titulo"><h3 class="it">Posiciones</h3><p>Tabla oficial de GameChanger, sin recalcular · al martes 1 de diciembre</p><div class="raya"></div></div>
+      <div class="sec-titulo"><h3 class="it">Posiciones</h3><p>Tabla oficial de GameChanger, sin recalcular · al lunes 7 de diciembre</p><div class="raya"></div></div>
       <div class="noches" id="ecl-tablas"></div>
       <p class="descarga-caja"><a class="descarga" href="eclipse3-numeros.xlsx" download>Números de la temporada (Excel) · al martes 1 de diciembre</a></p>
     </div>
@@ -436,10 +440,6 @@ footer p{color:var(--tenue);font-size:14px;letter-spacing:3px;text-transform:upp
 </section>
 </main>
 
-<div class="wrap"><div class="instalar" id="instalar" hidden>
-<p>Ponla en tu pantalla de inicio<small>Abre directo en el calendario y las posiciones, sin buscar el enlace.</small></p>
-<button id="btn-instalar" type="button">Instalar</button>
-</div></div>
 
 <footer>
   <div class="wrap">
@@ -477,7 +477,7 @@ function tsuMostrar(i){
 TSU.F.forEach((F,i)=>{const [y,m,d]=F.f.split("-").map(Number);const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=`${d} ${MESES[m-1]}`;b.onclick=()=>tsuMostrar(i);tsuTabs.appendChild(b)});
 (function(){let i=TSU.F.findIndex(F=>{const [y,m,d]=F.f.split("-").map(Number);return HOY<=new Date(y,m-1,d,23,59)});if(i<0)i=TSU.F.length-1;tsuMostrar(i);tsuTabs.children[i].scrollIntoView({block:"nearest",inline:"center"})})();
 /* ============ ECLIPSE 3.0 ============ */
-const EQ={"The Deejays":{img:"deejays"},"Gran Combo":{img:"grancombo",largo:"El Gran Combo"},"Vikingos":{img:"vikingos"},"Panamá Check":{img:"panamacheck"},"Muebles PTY":{img:"muebles"},"Broncos":{sigla:"BRO"},"Hammers":{sigla:"HAM"},
+const EQ={"The Deejays":{img:"deejays"},"Gran Combo":{img:"grancombo",largo:"El Gran Combo"},"Vikingos":{img:"vikingos"},"Panamá Check":{img:"panamacheck"},"Muebles PTY":{img:"muebles"},"Broncos":{sigla:"BRO"},"Hammers":{img:"hammers"},
   "Titanes":{img:"titanes"},"Pinoleros":{img:"pinoleros",largo:"Pinoleros 505"},"Los Goofis":{img:"goofys"},"La Unidad":{img:"launidad"},"Pacific Sharks":{img:"tiburones"},"Padres":{sigla:"PAD"},"Bambino":{sigla:"BAM"}};
 const GRUPOS={A:["The Deejays","Gran Combo","Vikingos","Panamá Check","Muebles PTY","Broncos","Hammers"],B:["Titanes","Pinoleros","Los Goofis","La Unidad","Pacific Sharks","Padres","Bambino"]};
 const HORAS=["7:00 pm","8:20 pm","9:45 pm"];
@@ -499,7 +499,7 @@ const NOCHES=[
  {f:"Lunes 18 ene",g:"A",n:7,p:[["Gran Combo","Panamá Check"],["Hammers","Vikingos"],["Broncos","Muebles PTY"]],d:"The Deejays"}
 ];
 /* resultados: "visitante|local":[carreras visitante, carreras local] */
-const ECL_RES={"Titanes|Los Goofis":[5,14],"Pacific Sharks|Padres":[23,18],"Bambino|Pinoleros":[11,1]};
+const ECL_RES={"Titanes|Los Goofis":[5,14],"Pacific Sharks|Padres":[23,18],"Bambino|Pinoleros":[11,1],"Gran Combo|Broncos":[26,13],"Hammers|Muebles PTY":[4,12]};
 function escudo(n){const e=EQ[n];return e.img?`<img src="img/${e.img}.jpg" alt="" loading="lazy">`:`<span class="mini">${e.sigla}</span>`}
 $("#ecl-grupos").innerHTML=["A","B"].map(g=>`<div class="grupo ${g.toLowerCase()}"><h4 class="it">★ Grupo ${g} ★<small>${g==="A"?"LOS LUNES":"LOS MARTES"}</small></h4>
   ${GRUPOS[g].map((n,i)=>{const e=EQ[n];return `<div class="equipo"><div class="num">${i+1}</div><div class="escudo${e.img?"":" sin"}">${e.img?`<img src="img/${e.img}.jpg" alt="Logo de ${esc(e.largo||n)}" loading="lazy">`:e.sigla}</div><div class="nombre it">${esc(e.largo||n)}</div></div>`}).join("")}</div>`).join("");
@@ -518,9 +518,9 @@ const POST=[
 ];
 $("#ecl-post").innerHTML=POST.map(N=>`<div class="noche t"><header>${N.f}<small>${esc(N.t.toUpperCase())}</small></header>${N.j.map(([h,x])=>`<div class="juego"><span class="hora">${esc(h)}</span><div class="cruce"><div class="eq"><span>${esc(x)}</span></div></div></div>`).join("")}</div>`).join("");
 /* posiciones (se editan aquí después de cada jornada: g, p, ca, cp) */
-const ECL_TABLA={"Bambino":{g:1,p:0,ca:11,cp:1},"Los Goofis":{g:1,p:0,ca:14,cp:5},"Pacific Sharks":{g:1,p:0,ca:23,cp:18},"Padres":{g:0,p:1,ca:18,cp:23},"Titanes":{g:0,p:1,ca:5,cp:14},"Pinoleros":{g:0,p:1,ca:1,cp:11}};
+const ECL_TABLA={"Gran Combo":{g:1,p:0,ca:26,cp:13},"Muebles PTY":{g:1,p:0,ca:12,cp:4},"Hammers":{g:0,p:1,ca:4,cp:12},"Broncos":{g:0,p:1,ca:13,cp:26},"Bambino":{g:1,p:0,ca:11,cp:1},"Los Goofis":{g:1,p:0,ca:14,cp:5},"Pacific Sharks":{g:1,p:0,ca:23,cp:18},"Padres":{g:0,p:1,ca:18,cp:23},"Titanes":{g:0,p:1,ca:5,cp:14},"Pinoleros":{g:0,p:1,ca:1,cp:11}};
 /* orden de la tabla tal como sale en GameChanger */
-const ECL_ORDEN={A:GRUPOS.A,B:["Bambino","Los Goofis","Pacific Sharks","La Unidad","Padres","Titanes","Pinoleros"]};
+const ECL_ORDEN={A:["Gran Combo","Muebles PTY","The Deejays","Panamá Check","Vikingos","Hammers","Broncos"],B:["Bambino","Los Goofis","Pacific Sharks","La Unidad","Padres","Titanes","Pinoleros"]};
 $("#ecl-tablas").innerHTML=["A","B"].map(g=>`<div class="noche ${g.toLowerCase()}"><header>Grupo ${g}<small>${g==="A"?"LUNES":"MARTES"}</small></header><div style="padding:6px 12px 12px;overflow-x:auto">${tabla(ECL_ORDEN[g],ECL_TABLA)}</div></div>`).join("");
 (function(){const meta=Date.parse("2026-12-07T19:00:00-05:00");const c=$("#cuenta"),nota=$("#cuenta-nota"),est=$("#estado-eclipse");
   function tic(){let s=Math.floor((meta-Date.now())/1000);
@@ -530,9 +530,14 @@ $("#ecl-tablas").innerHTML=["A","B"].map(g=>`<div class="noche ${g.toLowerCase()
   tic()})();
 </script>
 <script>
-(function(){var ev=null,ci=document.getElementById('instalar');
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;ci.hidden=false});
-document.getElementById('btn-instalar').onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;ci.hidden=true})};
+(function(){var ev=null,ci=document.getElementById('instalar'),tx=document.getElementById('instalar-txt');
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){ci.hidden=true;return}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+window.addEventListener('appinstalled',function(){ci.hidden=true});
+document.getElementById('btn-instalar').onclick=function(){
+ if(ev){ev.prompt();ev.userChoice.then(function(){ev=null});return}
+ tx.innerHTML=ios?'En iPhone: toca <b>Compartir</b> (el cuadrito con la flecha) y luego <b>Agregar a inicio</b>.':'Abre el menú <b>⋮</b> del navegador y toca <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.'};
 })();
 </script>
 </body>

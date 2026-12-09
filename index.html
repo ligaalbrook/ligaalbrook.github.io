@@ -503,7 +503,7 @@ const ECL_RES={"Titanes|Los Goofis":[5,14],"Pacific Sharks|Padres":[23,18],"Bamb
 function escudo(n){const e=EQ[n];return e.img?`<img src="img/${e.img}.jpg" alt="" loading="lazy">`:`<span class="mini">${e.sigla}</span>`}
 $("#ecl-grupos").innerHTML=["A","B"].map(g=>`<div class="grupo ${g.toLowerCase()}"><h4 class="it">★ Grupo ${g} ★<small>${g==="A"?"LOS LUNES":"LOS MARTES"}</small></h4>
   ${GRUPOS[g].map((n,i)=>{const e=EQ[n];return `<div class="equipo"><div class="num">${i+1}</div><div class="escudo${e.img?"":" sin"}">${e.img?`<img src="img/${e.img}.jpg" alt="Logo de ${esc(e.largo||n)}" loading="lazy">`:e.sigla}</div><div class="nombre it">${esc(e.largo||n)}</div></div>`}).join("")}</div>`).join("");
-function juego(p,h){const r=ECL_RES[p[0]+"|"+p[1]];return `<div class="juego"><span class="hora">${r?"Final":h}</span><div class="cruce"><div class="eq">${escudo(p[0])}<span>${esc(p[0])}</span></div><div class="vs">${r?r[0]+" – "+r[1]:"VS"}</div><div class="eq"><span>${esc(p[1])}</span>${escudo(p[1])}</div></div></div>`}
+function juego(p,h){const r=ECL_RES[p[0]+"|"+p[1]];return `<div class="juego"><span class="hora">${r?"Final":h}</span><div class="cruce"><div class="eq">${escudo(p[0])}<span>${esc(p[0])}<small>VISITANTE</small></span></div><div class="vs">${r?r[0]+" – "+r[1]:"VS"}</div><div class="eq"><span>${esc(p[1])}<small>HOME CLUB</small></span>${escudo(p[1])}</div></div></div>`}
 $("#ecl-noches").innerHTML=NOCHES.map(N=>`<div class="noche ${N.g.toLowerCase()}"><header>${N.f}<small>JORNADA ${N.n} · GRUPO ${N.g}</small></header>${N.p.map((p,k)=>juego(p,(N.h||HORAS)[k])).join("")}<div class="descansan"><b>Descansa</b>${esc(N.d)}</div></div>`).join("");
 /* interliga y eliminatorias */
 const POST=[

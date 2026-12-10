@@ -332,7 +332,7 @@ footer p{color:var(--tenue);font-size:14px;letter-spacing:3px;text-transform:upp
     </div>
 
     <div class="sec" id="eclipse-posiciones">
-      <div class="sec-titulo"><h3 class="it">Posiciones</h3><p>Tabla oficial de GameChanger, sin recalcular · al lunes 7 de diciembre</p><div class="raya"></div></div>
+      <div class="sec-titulo"><h3 class="it">Posiciones</h3><p>Tabla oficial de GameChanger, sin recalcular · al miércoles 9 de diciembre</p><div class="raya"></div></div>
       <div class="noches" id="ecl-tablas"></div>
       <p class="descarga-caja"><a class="descarga" href="eclipse3-numeros.xlsx" download>Números de la temporada (Excel) · al martes 1 de diciembre</a></p>
     </div>
@@ -499,7 +499,7 @@ const NOCHES=[
  {f:"Lunes 18 ene",g:"A",n:7,p:[["Gran Combo","Panamá Check"],["Hammers","Vikingos"],["Broncos","Muebles PTY"]],d:"The Deejays"}
 ];
 /* resultados: "visitante|local":[carreras visitante, carreras local] */
-const ECL_RES={"Titanes|Los Goofis":[5,14],"Pacific Sharks|Padres":[23,18],"Bambino|Pinoleros":[11,1],"Gran Combo|Broncos":[26,13],"Hammers|Muebles PTY":[4,12],"Panamá Check|The Deejays":[8,13]};
+const ECL_RES={"Titanes|Los Goofis":[5,14],"Pacific Sharks|Padres":[23,18],"Bambino|Pinoleros":[11,1],"Gran Combo|Broncos":[26,13],"Hammers|Muebles PTY":[4,12],"Panamá Check|The Deejays":[8,13],"Bambino|La Unidad":[18,4],"Pinoleros|Pacific Sharks":[15,2],"Los Goofis|Padres":[19,10]};
 function escudo(n){const e=EQ[n];return e.img?`<img src="img/${e.img}.jpg" alt="" loading="lazy">`:`<span class="mini">${e.sigla}</span>`}
 $("#ecl-grupos").innerHTML=["A","B"].map(g=>`<div class="grupo ${g.toLowerCase()}"><h4 class="it">★ Grupo ${g} ★<small>${g==="A"?"LOS LUNES":"LOS MARTES"}</small></h4>
   ${GRUPOS[g].map((n,i)=>{const e=EQ[n];return `<div class="equipo"><div class="num">${i+1}</div><div class="escudo${e.img?"":" sin"}">${e.img?`<img src="img/${e.img}.jpg" alt="Logo de ${esc(e.largo||n)}" loading="lazy">`:e.sigla}</div><div class="nombre it">${esc(e.largo||n)}</div></div>`}).join("")}</div>`).join("");
@@ -518,9 +518,9 @@ const POST=[
 ];
 $("#ecl-post").innerHTML=POST.map(N=>`<div class="noche t"><header>${N.f}<small>${esc(N.t.toUpperCase())}</small></header>${N.j.map(([h,x])=>`<div class="juego"><span class="hora">${esc(h)}</span><div class="cruce"><div class="eq"><span>${esc(x)}</span></div></div></div>`).join("")}</div>`).join("");
 /* posiciones (se editan aquí después de cada jornada: g, p, ca, cp) */
-const ECL_TABLA={"Gran Combo":{g:1,p:0,ca:26,cp:13},"Muebles PTY":{g:1,p:0,ca:12,cp:4},"Hammers":{g:0,p:1,ca:4,cp:12},"The Deejays":{g:1,p:0,ca:13,cp:8},"Panamá Check":{g:0,p:1,ca:8,cp:13},"Broncos":{g:0,p:1,ca:13,cp:26},"Bambino":{g:1,p:0,ca:11,cp:1},"Los Goofis":{g:1,p:0,ca:14,cp:5},"Pacific Sharks":{g:1,p:0,ca:23,cp:18},"Padres":{g:0,p:1,ca:18,cp:23},"Titanes":{g:0,p:1,ca:5,cp:14},"Pinoleros":{g:0,p:1,ca:1,cp:11}};
+const ECL_TABLA={"Gran Combo":{g:1,p:0,ca:26,cp:13},"Muebles PTY":{g:1,p:0,ca:12,cp:4},"Hammers":{g:0,p:1,ca:4,cp:12},"The Deejays":{g:1,p:0,ca:13,cp:8},"Panamá Check":{g:0,p:1,ca:8,cp:13},"Broncos":{g:0,p:1,ca:13,cp:26},"Bambino":{g:2,p:0,ca:29,cp:5},"Los Goofis":{g:2,p:0,ca:33,cp:15},"Pinoleros":{g:1,p:1,ca:16,cp:13},"Pacific Sharks":{g:1,p:1,ca:25,cp:33},"Titanes":{g:0,p:1,ca:5,cp:14},"La Unidad":{g:0,p:1,ca:4,cp:18},"Padres":{g:0,p:2,ca:28,cp:42}};
 /* orden de la tabla tal como sale en GameChanger */
-const ECL_ORDEN={A:["Gran Combo","Muebles PTY","The Deejays","Vikingos","Panamá Check","Hammers","Broncos"],B:["Bambino","Los Goofis","Pacific Sharks","La Unidad","Padres","Titanes","Pinoleros"]};
+const ECL_ORDEN={A:["Gran Combo","Muebles PTY","The Deejays","Vikingos","Panamá Check","Hammers","Broncos"],B:["Bambino","Los Goofis","Pinoleros","Pacific Sharks","Titanes","La Unidad","Padres"]};
 $("#ecl-tablas").innerHTML=["A","B"].map(g=>`<div class="noche ${g.toLowerCase()}"><header>Grupo ${g}<small>${g==="A"?"LUNES":"MARTES"}</small></header><div style="padding:6px 12px 12px;overflow-x:auto">${tabla(ECL_ORDEN[g],ECL_TABLA)}</div></div>`).join("");
 (function(){const meta=Date.parse("2026-12-07T19:00:00-05:00");const c=$("#cuenta"),nota=$("#cuenta-nota"),est=$("#estado-eclipse");
   function tic(){let s=Math.floor((meta-Date.now())/1000);
